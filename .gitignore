@@ -1,0 +1,28 @@
+# Maven build output
+/hms/target/
+
+# Java compiler and application logs
+*.class
+*.log
+
+# IDE metadata
+.idea/
+*.iml
+*.iws
+*.ipr
+.classpath
+.project
+.settings/
+.factorypath
+.sts4-cache/
+
+# VS Code user files; keep shared workspace configuration
+.vscode/*
+!.vscode/settings.json
+!.vscode/extensions.json
+!.vscode/launch.json
+!.vscode/tasks.json
+
+# Operating system files
+.DS_Store
+Thumbs.db
