@@ -16,12 +16,8 @@
 .factorypath
 .sts4-cache/
 
-# VS Code user files; keep shared workspace configuration
-.vscode/*
-!.vscode/settings.json
-!.vscode/extensions.json
-!.vscode/launch.json
-!.vscode/tasks.json
+# VS Code workspace files
+.vscode/
 
 # Operating system files
 .DS_Store
