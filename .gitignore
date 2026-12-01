@@ -18,6 +18,7 @@
 
 # VS Code workspace files
 .vscode/
+/REQ.md
 
 # Operating system files
 .DS_Store
