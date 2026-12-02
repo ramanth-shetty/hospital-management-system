@@ -3,134 +3,14 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Hospital Management System</title>
+    <title>Patient Management</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="css/style.css">
 </head>
-<body>
-<header class="navbar navbar-dark bg-primary shadow-sm">
-    <div class="container">
-        <span class="navbar-brand mb-0 h1">Hospital Management System</span>
-    </div>
-</header>
-
-<main class="container py-4">
-    <div id="alertArea" aria-live="polite"></div>
-    <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4">
-        <div>
-            <h1 class="h3 mb-1">Patient Records</h1>
-            <p class="text-secondary mb-0">Manage admissions and generate patient reports.</p>
-        </div>
-        <button class="btn btn-primary" id="addPatientButton" data-bs-toggle="modal" data-bs-target="#patientModal">
-            Add Patient
-        </button>
-    </div>
-
-    <section class="card shadow-sm mb-4" aria-labelledby="reportHeading">
-        <div class="card-body">
-            <h2 class="h5" id="reportHeading">Report Filters</h2>
-            <form id="reportForm" class="row g-3 align-items-end">
-                <div class="col-md-3">
-                    <label class="form-label" for="startDate">Admission start</label>
-                    <input class="form-control" type="date" id="startDate">
-                </div>
-                <div class="col-md-3">
-                    <label class="form-label" for="endDate">Admission end</label>
-                    <input class="form-control" type="date" id="endDate">
-                </div>
-                <div class="col-md-3">
-                    <label class="form-label" for="ailmentFilter">Ailment keyword</label>
-                    <input class="form-control" type="text" id="ailmentFilter" placeholder="e.g. fever">
-                </div>
-                <div class="col-md-3">
-                    <label class="form-label" for="doctorFilter">Assigned doctor</label>
-                    <input class="form-control" type="text" id="doctorFilter" placeholder="e.g. Dr. Smith">
-                </div>
-                <div class="col-12 d-flex gap-2">
-                    <button class="btn btn-outline-primary" type="submit">Run Report</button>
-                    <button class="btn btn-outline-secondary" type="button" id="resetFilters">Show All</button>
-                </div>
-            </form>
-        </div>
-    </section>
-
-    <section class="card shadow-sm" aria-labelledby="patientsHeading">
-        <div class="card-body">
-            <h2 class="h5 mb-3" id="patientsHeading">Patients</h2>
-            <div class="table-responsive">
-                <table class="table table-hover align-middle">
-                    <thead class="table-light">
-                    <tr>
-                        <th scope="col">ID</th>
-                        <th scope="col">Patient Name</th>
-                        <th scope="col">Age</th>
-                        <th scope="col">Gender</th>
-                        <th scope="col">Admission Date</th>
-                        <th scope="col">Ailment</th>
-                        <th scope="col">Assigned Doctor</th>
-                        <th scope="col">Actions</th>
-                    </tr>
-                    </thead>
-                    <tbody id="patientTableBody"></tbody>
-                </table>
-            </div>
-            <p class="text-secondary mb-0 d-none" id="emptyState">No patients found.</p>
-        </div>
-    </section>
-</main>
-
-<div class="modal fade" id="patientModal" tabindex="-1" aria-labelledby="patientModalLabel" aria-hidden="true">
-    <div class="modal-dialog modal-dialog-centered">
-        <div class="modal-content">
-            <form id="patientForm">
-                <div class="modal-header">
-                    <h2 class="modal-title fs-5" id="patientModalLabel">Add Patient</h2>
-                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-                </div>
-                <div class="modal-body">
-                    <input type="hidden" id="patientId">
-                    <div class="mb-3">
-                        <label class="form-label" for="patientName">Patient name</label>
-                        <input class="form-control" type="text" id="patientName" maxlength="100" required>
-                    </div>
-                    <div class="row g-3">
-                        <div class="col-sm-6">
-                            <label class="form-label" for="age">Age</label>
-                            <input class="form-control" type="number" id="age" min="0" max="120" required>
-                        </div>
-                        <div class="col-sm-6">
-                            <label class="form-label" for="gender">Gender</label>
-                            <select class="form-select" id="gender" required>
-                                <option value="">Select...</option>
-                                <option>Male</option>
-                                <option>Female</option>
-                                <option>Other</option>
-                            </select>
-                        </div>
-                    </div>
-                    <div class="mb-3 mt-3">
-                        <label class="form-label" for="admissionDate">Admission date</label>
-                        <input class="form-control" type="date" id="admissionDate" required>
-                    </div>
-                    <div class="mb-3">
-                        <label class="form-label" for="ailment">Ailment</label>
-                        <input class="form-control" type="text" id="ailment" maxlength="255" required>
-                    </div>
-                    <div>
-                        <label class="form-label" for="assignedDoctor">Assigned doctor</label>
-                        <input class="form-control" type="text" id="assignedDoctor" maxlength="100" required>
-                    </div>
-                </div>
-                <div class="modal-footer">
-                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
-                    <button type="submit" class="btn btn-primary">Save Patient</button>
-                </div>
-            </form>
-        </div>
-    </div>
+<body data-page="home">
+<div class="container app-container">
+    <main></main>
 </div>
-
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 <script src="js/app.js"></script>
 </body>
 </html>

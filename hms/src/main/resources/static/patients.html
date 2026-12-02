@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>All Patients</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="patients">
+<div class="container app-container">
+    <nav class="navbar app-navbar" aria-label="Main navigation">
+        <a class="navbar-brand" href="index.html">Hospital Management</a>
+        <a class="nav-link" href="index.html">Home</a>
+    </nav>
+    <main>
+        <div id="alertArea" aria-live="polite"></div>
+        <header class="page-heading">
+            <a class="back-link" href="index.html">← Home</a>
+            <h1>All patients</h1>
+            <p>Review, update, or remove patient records.</p>
+        </header>
+        <section class="card section-card p-4" aria-labelledby="patientsHeading">
+            <div class="section-heading">
+                <h2 class="section-title mb-0" id="patientsHeading">Patient records</h2>
+                <button class="btn btn-outline-secondary" type="button" id="refreshPatients">Refresh list</button>
+            </div>
+            <div class="table-responsive">
+                <table class="table table-hover align-middle mb-0">
+                    <thead class="table-light">
+                    <tr>
+                        <th scope="col">ID</th>
+                        <th scope="col">Patient</th>
+                        <th scope="col">Age</th>
+                        <th scope="col">Gender</th>
+                        <th scope="col">Admission date</th>
+                        <th scope="col">Ailment</th>
+                        <th scope="col">Assigned doctor</th>
+                        <th class="text-end" scope="col">Actions</th>
+                    </tr>
+                    </thead>
+                    <tbody id="patientTableBody"></tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+</div>
+<script src="js/app.js"></script>
+</body>
+</html>
