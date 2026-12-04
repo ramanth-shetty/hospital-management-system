@@ -35,7 +35,7 @@ The Add Patient screen shows the application layout and patient form:
 
 ### All Patient Page
 
-![All Patient screen](docs/all_patient.png)
+![All Patient screen](docs/all_patients.png)
 
 </details>
 
