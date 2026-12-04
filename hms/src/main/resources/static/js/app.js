@@ -1,5 +1,13 @@
 const API_URL = "/api/v1/patients";
 const page = document.body.dataset.page || "home";
+const DOCTORS = [
+    {name: "Dr. Sagar", department: "Dermatology", experience: "8 years", availability: "Mon-Fri"},
+    {name: "Dr. Srinivas", department: "Cardiology", experience: "12 years", availability: "Mon-Sat"},
+    {name: "Dr. Rahul", department: "Orthopedics", experience: "9 years", availability: "Tue-Sat"},
+    {name: "Dr. Sandeep", department: "Pediatrics", experience: "7 years", availability: "Mon-Fri"},
+    {name: "Dr. Rehan", department: "General Medicine", experience: "10 years", availability: "Mon-Sat"},
+    {name: "Dr. Walter", department: "Neurology", experience: "11 years", availability: "Tue-Sat"}
+];
 
 const elements = {
     appContainer: document.querySelector(".app-container"),
@@ -538,6 +546,11 @@ function populateForm(patient) {
     elements.gender.value = patient.gender;
     elements.admissionDate.value = patient.admissionDate;
     elements.ailment.value = patient.ailment;
+    const doctorExists = [...elements.assignedDoctor.options]
+        .some(option => option.value === patient.assignedDoctor);
+    if (patient.assignedDoctor && !doctorExists) {
+        elements.assignedDoctor.add(new Option(`${patient.assignedDoctor} (existing record)`, patient.assignedDoctor));
+    }
     elements.assignedDoctor.value = patient.assignedDoctor;
     elements.updateFormSection?.classList.remove("d-none");
     elements.updateEmptyState?.classList.add("d-none");
@@ -652,15 +665,36 @@ function buildHome() {
                         <a class="operation-link" href="reports.html">${icon("bar-chart-line")}<span>Reports</span>${icon("chevron-right")}</a>
                     </nav>
                 </section>
-                <section class="recent-admissions" aria-labelledby="recentAdmissionsTitle">
-                    <div class="recent-header"><h2 id="recentAdmissionsTitle">Recent admissions</h2><a href="patients.html">View all</a></div>
-                    <div class="recent-table-wrap">
-                        <table class="table align-middle">
-                            <thead><tr><th>Patient</th><th>Admission</th><th>Ailment</th></tr></thead>
-                            <tbody id="recentAdmissionsBody"><tr><td colspan="3" class="loading-row"><span class="loading-spinner"></span></td></tr></tbody>
-                        </table>
-                    </div>
-                </section>
+                <div class="home-insights">
+                    <section class="recent-admissions" aria-labelledby="recentAdmissionsTitle">
+                        <div class="recent-header"><h2 id="recentAdmissionsTitle">Recent admissions</h2><a href="patients.html">View all</a></div>
+                        <div class="recent-table-wrap">
+                            <table class="table align-middle">
+                                <thead><tr><th>Patient</th><th>Admission</th><th>Ailment</th></tr></thead>
+                                <tbody id="recentAdmissionsBody"><tr><td colspan="3" class="loading-row"><span class="loading-spinner"></span></td></tr></tbody>
+                            </table>
+                        </div>
+                    </section>
+                    <section class="doctor-directory" aria-labelledby="doctorDirectoryTitle">
+                        <div class="doctor-directory-heading">
+                            <div>
+                                <h2 id="doctorDirectoryTitle">${icon("person-badge")} Doctor directory</h2>
+                                <p>Illustrative directory details</p>
+                            </div>
+                            <span class="doctor-count">${DOCTORS.length} doctors</span>
+                        </div>
+                        <ul class="doctor-list">
+                            ${DOCTORS.map(doctor => `<li class="doctor-entry">
+                                <span class="doctor-avatar">${icon("person")}</span>
+                                <span class="doctor-info">
+                                    <strong>${escapeHtml(doctor.name)}</strong>
+                                    <span>${escapeHtml(doctor.department)} - ${escapeHtml(doctor.experience)}</span>
+                                    <small>${icon("clock")} ${escapeHtml(doctor.availability)}</small>
+                                </span>
+                            </li>`).join("")}
+                        </ul>
+                    </section>
+                </div>
             </div>
         </section>`;
 }
@@ -766,6 +800,7 @@ function prepareFormPage() {
     if (!elements.patientForm) {
         return;
     }
+    populateDoctorOptions();
     applyFormLayout();
     setupInputIcons();
     const saveButton = elements.patientForm.querySelector('[type="submit"]');
@@ -776,6 +811,17 @@ function prepareFormPage() {
     if (cancelLink) {
         cancelLink.innerHTML = `${icon("arrow-left")} Cancel`;
     }
+}
+
+function populateDoctorOptions() {
+    const select = elements.assignedDoctor;
+    if (!select) {
+        return;
+    }
+    select.replaceChildren(new Option("Select a doctor...", ""));
+    DOCTORS.forEach(doctor => {
+        select.add(new Option(`${doctor.name} (${doctor.department})`, doctor.name));
+    });
 }
 
 function prepareDeletePage() {
