@@ -12,10 +12,14 @@ Visit the application: **[hospital-management-system-4ynk.onrender.com](https://
 
 The Add Patient screen shows the application layout and patient form:
 
-![Hospital Management System — Add Patient screen](docs/add_patient.png)
+![Hospital Management System — Home screen](docs/home_page.png)
 
 <details>
 <summary>More screens</summary>
+
+### Add Patient
+
+![Add Patient screen](docs/add_patient.png)
 
 ### Update Patient
 
@@ -24,6 +28,14 @@ The Add Patient screen shows the application layout and patient form:
 ### Delete Patient
 
 ![Delete Patient screen](docs/delete_page.png)
+
+### Report Page
+
+![Report screen](docs/report.png)
+
+### All Patient Page
+
+![All Patient screen](docs/all_patient.png)
 
 </details>
 
@@ -39,14 +51,14 @@ The Add Patient screen shows the application layout and patient form:
 
 The patient form accepts the following fields:
 
-| Field | Format / rule |
-| --- | --- |
-| Patient name | Required text, up to 100 characters |
-| Age | Required integer, 0–120 |
-| Gender | Required text, up to 10 characters |
-| Admission date | Required date (`yyyy-mm-dd` in API requests) |
-| Ailment | Required text, up to 255 characters |
-| Assigned doctor | Required text, up to 100 characters |
+| Field           | Format / rule                                |
+| --------------- | -------------------------------------------- |
+| Patient name    | Required text, up to 100 characters          |
+| Age             | Required integer, 0–120                      |
+| Gender          | Required text, up to 10 characters           |
+| Admission date  | Required date (`yyyy-mm-dd` in API requests) |
+| Ailment         | Required text, up to 255 characters          |
+| Assigned doctor | Required text, up to 100 characters          |
 
 Example request body for `POST /api/v1/patients`:
 
@@ -81,16 +93,16 @@ List and report requests return arrays of patient objects. Successful reads and 
 
 Base path: `/api/v1/patients`
 
-| Method | Path | Purpose |
-| --- | --- | --- |
-| `POST` | `/api/v1/patients` | Create a patient |
-| `GET` | `/api/v1/patients` | List patients |
-| `GET` | `/api/v1/patients/{patientId}` | Get one patient |
-| `PUT` | `/api/v1/patients/{patientId}` | Update a patient |
-| `DELETE` | `/api/v1/patients/{patientId}` | Delete a patient |
-| `GET` | `/api/v1/patients/reports/admissions?start=YYYY-MM-DD&end=YYYY-MM-DD` | Filter by admission date range |
-| `GET` | `/api/v1/patients/reports/ailment?ailment=keyword` | Filter by ailment |
-| `GET` | `/api/v1/patients/reports/doctor?doctor=name` | Filter by assigned doctor |
+| Method   | Path                                                                  | Purpose                        |
+| -------- | --------------------------------------------------------------------- | ------------------------------ |
+| `POST`   | `/api/v1/patients`                                                    | Create a patient               |
+| `GET`    | `/api/v1/patients`                                                    | List patients                  |
+| `GET`    | `/api/v1/patients/{patientId}`                                        | Get one patient                |
+| `PUT`    | `/api/v1/patients/{patientId}`                                        | Update a patient               |
+| `DELETE` | `/api/v1/patients/{patientId}`                                        | Delete a patient               |
+| `GET`    | `/api/v1/patients/reports/admissions?start=YYYY-MM-DD&end=YYYY-MM-DD` | Filter by admission date range |
+| `GET`    | `/api/v1/patients/reports/ailment?ailment=keyword`                    | Filter by ailment              |
+| `GET`    | `/api/v1/patients/reports/doctor?doctor=name`                         | Filter by assigned doctor      |
 
 ## Run Locally with Docker
 
