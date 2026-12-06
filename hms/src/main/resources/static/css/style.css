@@ -482,6 +482,93 @@ h4 {
     font-weight: 550;
 }
 
+.gender-fieldset {
+    display: flex;
+    min-width: 0;
+    flex-direction: column;
+    padding: 0;
+    margin-top: var(--bs-gutter-y);
+    margin-bottom: 0;
+    border: 0;
+}
+
+.gender-fieldset legend {
+    float: none;
+    width: auto;
+    min-height: 18px;
+    margin-bottom: 6px;
+    line-height: 18px;
+}
+
+.gender-options {
+    display: flex;
+    min-height: 40px;
+    flex-wrap: nowrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    padding: 0 8px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: #fff;
+    transition: border-color 150ms ease, box-shadow 150ms ease;
+}
+
+.gender-fieldset:focus-within .gender-options {
+    border-color: var(--highlight);
+    box-shadow: 0 0 0 3px rgba(255, 61, 136, 0.16);
+}
+
+.gender-options .form-check {
+    display: flex;
+    min-width: 0;
+    min-height: 38px;
+    align-items: center;
+    gap: 5px;
+    padding-left: 0;
+    margin: 0;
+}
+
+.gender-options .form-check-input {
+    float: none;
+    width: 16px;
+    height: 16px;
+    flex: 0 0 16px;
+    margin: 0;
+    cursor: pointer;
+}
+
+.gender-options .form-check-input:checked {
+    border-color: var(--highlight);
+    background-color: var(--highlight);
+}
+
+.gender-options .form-check-input:focus {
+    border-color: var(--highlight);
+    box-shadow: 0 0 0 3px rgba(255, 61, 136, 0.16);
+}
+
+.gender-options .form-check-label {
+    overflow: hidden;
+    color: var(--ink);
+    font-size: 12px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    cursor: pointer;
+}
+
+.gender-fieldset.is-invalid .form-check-input {
+    border-color: var(--danger);
+}
+
+.gender-fieldset.is-invalid .gender-options {
+    border-color: var(--danger);
+}
+
+.gender-fieldset.is-invalid .form-check-label {
+    color: var(--danger);
+}
+
 .form-control,
 .form-select {
     min-height: 40px;

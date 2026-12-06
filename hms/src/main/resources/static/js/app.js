@@ -8,6 +8,20 @@ const DOCTORS = [
     {name: "Dr. Rehan", department: "General Medicine", experience: "10 years", availability: "Mon-Sat"},
     {name: "Dr. Walter", department: "Neurology", experience: "11 years", availability: "Tue-Sat"}
 ];
+const AILMENTS = [
+    "Fever",
+    "Common Cold",
+    "Flu",
+    "Headache",
+    "Diabetes",
+    "Hypertension",
+    "Asthma",
+    "Migraine",
+    "Infection",
+    "Allergy",
+    "Injury",
+    "Other"
+];
 
 const elements = {
     appContainer: document.querySelector(".app-container"),
@@ -352,8 +366,39 @@ function clearInlineErrors(form) {
 
 function showInlineErrors(form) {
     clearInlineErrors(form);
-    const fields = [...form.querySelectorAll("input, select, textarea")].filter(field => !field.checkValidity());
+    const controls = [...form.querySelectorAll("input, select, textarea")];
+    const radioGroups = new Map();
+    controls.filter(field => field.type === "radio").forEach(field => {
+        if (!radioGroups.has(field.name)) {
+            radioGroups.set(field.name, field);
+        }
+    });
+    const fields = controls.filter(field => field.type !== "radio" && !field.checkValidity());
+    radioGroups.forEach((radio, name) => {
+        const selected = [...form.querySelectorAll('input[type="radio"]')]
+            .some(input => input.name === name && input.checked);
+        if (!selected) {
+            fields.push(radio);
+        }
+    });
     fields.forEach(field => {
+        if (field.type === "radio") {
+            const fieldset = field.closest("fieldset");
+            fieldset.classList.add("is-invalid");
+            const feedback = document.createElement("div");
+            feedback.className = "invalid-feedback inline-validation-error";
+            feedback.textContent = "Please select a gender.";
+            fieldset.insertAdjacentElement("afterend", feedback);
+            fieldset.addEventListener("change", () => {
+                const selected = [...form.querySelectorAll('input[type="radio"]')]
+                    .some(input => input.name === field.name && input.checked);
+                if (selected) {
+                    fieldset.classList.remove("is-invalid");
+                    feedback.remove();
+                }
+            }, {once: true});
+            return;
+        }
         field.classList.add("is-invalid");
         const feedback = document.createElement("div");
         feedback.className = "invalid-feedback inline-validation-error";
@@ -376,7 +421,7 @@ function getPatientFromForm() {
     return {
         patientName: elements.patientName.value.trim(),
         age: Number(elements.age.value),
-        gender: elements.gender.value,
+        gender: elements.patientForm.querySelector('input[name="gender"]:checked')?.value || "",
         admissionDate: elements.admissionDate.value,
         ailment: elements.ailment.value.trim(),
         assignedDoctor: elements.assignedDoctor.value.trim()
@@ -452,6 +497,15 @@ function setupInputIcons() {
         wrapper.appendChild(leadingIcon);
         wrapper.appendChild(field);
     });
+}
+
+function populateAilmentOptions() {
+    const select = elements.ailment;
+    if (!select) {
+        return;
+    }
+    select.replaceChildren(new Option("Select an ailment...", ""));
+    AILMENTS.forEach(ailment => select.add(new Option(ailment, ailment)));
 }
 
 function showToastForForm(message, type) {
@@ -543,8 +597,36 @@ function populateForm(patient) {
     elements.patientId.value = patient.patientId;
     elements.patientName.value = patient.patientName;
     elements.age.value = patient.age;
-    elements.gender.value = patient.gender;
+    const genderFieldset = elements.patientForm.querySelector("#gender");
+    genderFieldset.querySelector("[data-existing-gender]")?.remove();
+    const genderInput = [...elements.patientForm.querySelectorAll('input[name="gender"]')]
+        .find(input => input.value === patient.gender);
+    if (genderInput) {
+        genderInput.checked = true;
+    } else if (patient.gender) {
+        const wrapper = document.createElement("div");
+        wrapper.className = "form-check";
+        wrapper.dataset.existingGender = "true";
+        const input = document.createElement("input");
+        input.className = "form-check-input";
+        input.type = "radio";
+        input.name = "gender";
+        input.id = "genderExisting";
+        input.value = patient.gender;
+        input.required = true;
+        input.checked = true;
+        const label = document.createElement("label");
+        label.className = "form-check-label";
+        label.htmlFor = input.id;
+        label.textContent = patient.gender;
+        wrapper.append(input, label);
+        genderFieldset.querySelector(".gender-options")?.appendChild(wrapper);
+    }
     elements.admissionDate.value = patient.admissionDate;
+    const ailmentExists = [...elements.ailment.options].some(option => option.value === patient.ailment);
+    if (patient.ailment && !ailmentExists) {
+        elements.ailment.add(new Option(`${patient.ailment} (existing record)`, patient.ailment));
+    }
     elements.ailment.value = patient.ailment;
     const doctorExists = [...elements.assignedDoctor.options]
         .some(option => option.value === patient.assignedDoctor);
@@ -801,6 +883,8 @@ function prepareFormPage() {
         return;
     }
     populateDoctorOptions();
+    populateAilmentOptions();
+    setupPatientNameInput();
     applyFormLayout();
     setupInputIcons();
     const saveButton = elements.patientForm.querySelector('[type="submit"]');
@@ -811,6 +895,28 @@ function prepareFormPage() {
     if (cancelLink) {
         cancelLink.innerHTML = `${icon("arrow-left")} Cancel`;
     }
+}
+
+function setupPatientNameInput() {
+    const field = elements.patientName;
+    if (!field) {
+        return;
+    }
+    field.addEventListener("beforeinput", event => {
+        if (event.data && /[^A-Za-z ]/.test(event.data)) {
+            event.preventDefault();
+        }
+    });
+    field.addEventListener("input", () => {
+        const cursor = field.selectionStart;
+        const value = field.value;
+        const sanitized = value.replace(/[^A-Za-z ]/g, "");
+        if (sanitized !== value) {
+            const nextCursor = value.slice(0, cursor).replace(/[^A-Za-z ]/g, "").length;
+            field.value = sanitized;
+            field.setSelectionRange(nextCursor, nextCursor);
+        }
+    });
 }
 
 function populateDoctorOptions() {
