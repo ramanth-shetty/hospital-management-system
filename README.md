@@ -26,13 +26,13 @@ The doctor directory's departments and availability are illustrative sample data
 
 ## Technologies
 
-| Area | Technologies |
-| --- | --- |
-| Frontend | HTML5, CSS3, Bootstrap 5, Bootstrap Icons, vanilla JavaScript |
-| Backend | Java 21, Spring Boot, Spring Web MVC, Spring Data JPA, Bean Validation |
-| Database | MySQL 8, Hibernate |
-| Local run and packaging | Docker, Docker Compose, Maven |
-| Cloud hosting | Render web service with an external MySQL provider |
+| Area                    | Technologies                                                           |
+| ----------------------- | ---------------------------------------------------------------------- |
+| Frontend                | HTML5, CSS3, Bootstrap 5, Bootstrap Icons, vanilla JavaScript          |
+| Backend                 | Java 21, Spring Boot, Spring Web MVC, Spring Data JPA, Bean Validation |
+| Database                | MySQL 8, Hibernate                                                     |
+| Local run and packaging | Docker, Docker Compose, Maven                                          |
+| Cloud hosting           | Render web service with an external MySQL provider                     |
 
 ## User Interface Screenshots
 
@@ -73,13 +73,13 @@ The application connects to MySQL and uses Hibernate `ddl-auto=update` to update
 
 Configure these environment variables for a deployment or when running the application directly:
 
-| Variable | Purpose | Local default |
-| --- | --- | --- |
-| `SPRING_DATASOURCE_URL` | JDBC URL for the MySQL database | `jdbc:mysql://localhost:3306/hospital_db?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC` |
-| `SPRING_DATASOURCE_USERNAME` | Database username | `hms` |
-| `SPRING_DATASOURCE_PASSWORD` | Database password | `hms_password` |
-| `SPRING_DATASOURCE_DRIVER_CLASS_NAME` | MySQL JDBC driver | `com.mysql.cj.jdbc.Driver` |
-| `PORT` | HTTP port supplied by the hosting platform | `8080` |
+| Variable                              | Purpose                                    | Local default                                                                                          |
+| ------------------------------------- | ------------------------------------------ | ------------------------------------------------------------------------------------------------------ |
+| `SPRING_DATASOURCE_URL`               | JDBC URL for the MySQL database            | `jdbc:mysql://localhost:3306/hospital_db?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC` |
+| `SPRING_DATASOURCE_USERNAME`          | Database username                          | `hms`                                                                                                  |
+| `SPRING_DATASOURCE_PASSWORD`          | Database password                          | `hms_password`                                                                                         |
+| `SPRING_DATASOURCE_DRIVER_CLASS_NAME` | MySQL JDBC driver                          | `com.mysql.cj.jdbc.Driver`                                                                             |
+| `PORT`                                | HTTP port supplied by the hosting platform | `8080`                                                                                                 |
 
 The defaults are for local development only. Do not use them for a public database. For cloud deployment, create a MySQL database with your chosen provider, then set the host, port, database name, username, password, and any provider-required TLS parameters in the hosting platform's environment-variable settings. Keep production credentials out of source control.
 
@@ -138,27 +138,27 @@ mvn test
 
 Base URL: `/api/v1/patients`
 
-| Method | Endpoint | Purpose | Success response |
-| --- | --- | --- | --- |
-| `POST` | `/api/v1/patients` | Create a patient | `201 Created` with patient JSON |
-| `GET` | `/api/v1/patients` | List all patients | `200 OK` with a JSON array |
-| `GET` | `/api/v1/patients/{patientId}` | Get a patient by ID | `200 OK` with patient JSON |
-| `PUT` | `/api/v1/patients/{patientId}` | Update a patient | `200 OK` with patient JSON |
-| `DELETE` | `/api/v1/patients/{patientId}` | Delete a patient | `204 No Content` |
-| `GET` | `/api/v1/patients/reports/admissions?start=YYYY-MM-DD&end=YYYY-MM-DD` | Filter by admission date range | `200 OK` with a JSON array |
-| `GET` | `/api/v1/patients/reports/ailment?ailment=keyword` | Search by ailment | `200 OK` with a JSON array |
-| `GET` | `/api/v1/patients/reports/doctor?doctor=name` | Search by assigned doctor | `200 OK` with a JSON array |
+| Method   | Endpoint                                                              | Purpose                        | Success response                |
+| -------- | --------------------------------------------------------------------- | ------------------------------ | ------------------------------- |
+| `POST`   | `/api/v1/patients`                                                    | Create a patient               | `201 Created` with patient JSON |
+| `GET`    | `/api/v1/patients`                                                    | List all patients              | `200 OK` with a JSON array      |
+| `GET`    | `/api/v1/patients/{patientId}`                                        | Get a patient by ID            | `200 OK` with patient JSON      |
+| `PUT`    | `/api/v1/patients/{patientId}`                                        | Update a patient               | `200 OK` with patient JSON      |
+| `DELETE` | `/api/v1/patients/{patientId}`                                        | Delete a patient               | `204 No Content`                |
+| `GET`    | `/api/v1/patients/reports/admissions?start=YYYY-MM-DD&end=YYYY-MM-DD` | Filter by admission date range | `200 OK` with a JSON array      |
+| `GET`    | `/api/v1/patients/reports/ailment?ailment=keyword`                    | Search by ailment              | `200 OK` with a JSON array      |
+| `GET`    | `/api/v1/patients/reports/doctor?doctor=name`                         | Search by assigned doctor      | `200 OK` with a JSON array      |
 
 ### Patient Request Fields and Validation
 
-| Field | Requirement |
-| --- | --- |
-| `patientName` | Required; up to 100 characters. The web form accepts English letters and spaces; this character restriction is client-side. |
-| `age` | Required integer from 0 to 120 inclusive. |
-| `gender` | Required; the web form offers Male, Female, and Other. |
-| `admissionDate` | Required; API format is `yyyy-mm-dd`. |
-| `ailment` | Required; the web form offers a predefined list of ailments. |
-| `assignedDoctor` | Required; the web form offers the six configured sample doctors. |
+| Field            | Requirement                                                                                                                 |
+| ---------------- | --------------------------------------------------------------------------------------------------------------------------- |
+| `patientName`    | Required; up to 100 characters. The web form accepts English letters and spaces; this character restriction is client-side. |
+| `age`            | Required integer from 0 to 120 inclusive.                                                                                   |
+| `gender`         | Required; the web form offers Male, Female, and Other.                                                                      |
+| `admissionDate`  | Required; API format is `yyyy-mm-dd`.                                                                                       |
+| `ailment`        | Required; the web form offers a predefined list of ailments.                                                                |
+| `assignedDoctor` | Required; the web form offers the six configured sample doctors.                                                            |
 
 The backend validates required values and field lengths; the name character restriction and the gender, ailment, and doctor choices are enforced by the web form.
 
@@ -200,16 +200,6 @@ The Spring Boot backend follows a layered structure:
 - **Repository:** Uses Spring Data JPA to access patient records.
 - **Entity and DTO:** Represent the persisted patient and validated API data.
 - **Exception handling:** Formats validation and not-found errors.
-
-## Repository Setup and GitHub About
-
-The repository is public and includes a root `.gitignore` for generated build output, IDE metadata, and local files. The `hms/` project also contains the Dockerfile and Docker Compose configuration.
-
-Suggested GitHub **About** description:
-
-> A full-stack Hospital Management System built with Java 21, Spring Boot, MySQL, and a responsive vanilla JavaScript frontend. Manage patient records and generate admission, ailment, and doctor reports.
-
-Set this description in the repository's **About** section on GitHub.
 
 ## Author
 
