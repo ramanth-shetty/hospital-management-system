@@ -40,30 +40,30 @@ Images are stored in the repository's [`screenshots/`](screenshots/) folder and 
 
 ### Home
 
-![Hospital Management System Home page](screenshots/home_page.png)
+![Hospital Management System Home page](https://raw.githubusercontent.com/ramanth-shetty/hospital-management-system/main/screenshots/home_page.png)
 
 <details>
 <summary>View other application screens</summary>
 
 ### Add Patient
 
-![Add Patient form](screenshots/add_patient.png)
+![Add Patient form](https://raw.githubusercontent.com/ramanth-shetty/hospital-management-system/main/screenshots/add_patient.png)
 
 ### Update Patient
 
-![Update Patient form](screenshots/update_patient.png)
+![Update Patient form](https://raw.githubusercontent.com/ramanth-shetty/hospital-management-system/main/screenshots/update_patient.png)
 
 ### Delete Patient
 
-![Delete Patient page](screenshots/delete_page.png)
+![Delete Patient page](https://raw.githubusercontent.com/ramanth-shetty/hospital-management-system/main/screenshots/delete_page.png)
 
 ### Reports
 
-![Patient reports page](screenshots/report.png)
+![Patient reports page](https://raw.githubusercontent.com/ramanth-shetty/hospital-management-system/main/screenshots/report.png)
 
 ### All Patients
 
-![All patients table](screenshots/all_patients.png)
+![All patients table](https://raw.githubusercontent.com/ramanth-shetty/hospital-management-system/main/screenshots/all_patients.png)
 
 </details>
 
